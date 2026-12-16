@@ -1,11 +1,4 @@
 # HarvestIQ Phase 1 Design Document: Yamuna Cold Storage
-
-## Approval record
-
-- Sent to client on: ______
-- Written approval or OK received on: ______
-- Until then, build work stops after the first data slice.
-
 ## Goal and scope
 
 Show whether buying and storing potato from December 2025 to November 2026 made or lost money, to help decide about March 2027 buying.
