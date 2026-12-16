@@ -117,3 +117,4 @@ One GitHub repository, reviewed pull requests, automated tests, Docker, GitHub A
 6. How should impossible payment dates and mismatched amounts be handled?
 7. There is no amount-received column. Does a payment date mean full payment?
 8. The BRD says sales run June to November, but the files show sales all year. Which is correct?
+9. How should the value of unsold closing stock be treated when calculating the season's profit or loss?
