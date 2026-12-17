@@ -2,9 +2,11 @@
 
 ## Approval record
 
-- Sent to client on: ______
-- Written approval or OK received on: ______
-- Until then, build work stops after the first data slice.
+## Approval record
+
+- Sent to client on: 17 Dec 2026
+- Written approval or OK received on: 17 Dec 2026 (approved for the first data slice only)
+- Until the client gives a further OK, build work stops after the first data slice.
 
 ## Goal and scope
 
