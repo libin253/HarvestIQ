@@ -13,3 +13,6 @@ typing-inspect==0.9.0
 typing-inspection==0.4.5
 typing_extensions==4.16.0
 tzdata==2026.6
+pytest==9.2.0
+streamlit==1.68.0
+pyarrow==26.0.1

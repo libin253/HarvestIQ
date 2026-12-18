@@ -1,98 +1,84 @@
-\# HarvestIQ
+# HarvestIQ – Data Loading Pipeline
 
+## Overview
 
+This project contains the data ingestion and loading pipeline for HarvestIQ.
 
-Agricultural Data Foundation and Market Analytics Platform.
+The pipeline reads monthly CSV files, validates file counts and total records, combines the data, stores it in Parquet format, and loads it into DuckDB.
 
+## Technology Stack
 
+- Python 3.11+
+- Pandas
+- DuckDB
+- PyArrow
+- Pandera
+- Pytest
 
-\## Project Overview
+## Project Structure
 
-
-
-HarvestIQ aims to build a data foundation for agricultural market analytics.
-
-
-
-\## Technology Stack
-
-
-
-\- Python 3.11+
-
-\- DuckDB
-
-\- Pandas
-
-\- Pandera
-
-
-
-\## Setup Instructions
-
-
-
-\### 1. Clone the repository
-
-
-
-```bash
-
-git clone YOUR\_REPOSITORY\_URL
-
+```text
+HarvestIQ/
+├── raw/                 # Original CSV files (local only)
+├── data/
+│   └── loaded/          # Parquet and DuckDB outputs (local only)
+├── docs/                # Local file reports
+├── src/
+│   ├── __init__.py
+│   ├── loader.py
+│   └── pipeline.py
+├── tests/
+│   └── test_loader.py
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
+## Setup
 
-
-\### 2. Create a virtual environment
-
-
+Create and activate a virtual environment:
 
 ```bash
-
 python -m venv .venv
-
 ```
 
-
-
-\### 3. Activate the environment
-
-
-
-Windows:
-
-
+Install dependencies:
 
 ```bash
-
-.venv\\Scripts\\activate
-
+python -m pip install -r requirements.txt
 ```
 
+## Run the Pipeline
 
+Place the required monthly CSV files inside the local `raw/` folder.
 
-\### 4. Install dependencies
-
-
+Run:
 
 ```bash
-
-pip install -r requirements.txt
-
+python -m src.pipeline
 ```
 
+The pipeline generates:
 
+- A CSV file report in `docs/`
+- A combined Parquet file in `data/loaded/`
+- A DuckDB database in `data/loaded/`
 
-\## Team Workflow
+## Run Tests
 
+```bash
+python -m pytest tests/ -v
+```
 
+## Data Privacy
 
-\- Create a separate branch for each task.
+Original client CSV files and generated datasets must remain local and must not be committed or pushed to GitHub without explicit authorization.
 
-\- Commit meaningful changes.
+## Current Responsibilities
 
-\- Open a pull request for review before merging into main.
-
-
-
+- Verify input files.
+- Preserve original raw values during ingestion.
+- Combine monthly CSV files.
+- Generate Parquet output.
+- Load records into DuckDB.
+- Test the loading pipeline.
